@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitapedia</title>
+<meta name="description" content="Write your life story as an encyclopedia article: where you're from, where you went to school, what you've done.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect x=%271%27 y=%271%27 width=%2734%27 height=%2734%27 fill=%27%2327427e%27 stroke=%27%23b0862f%27 stroke-width=%272%27/%3E%3Cpath d=%27M9 9h6l3 12 3-12h6l-7 19h-4z%27 fill=%27%23e9c877%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegant, unhurried, a little ceremonial: an ordinary life given the dignity of the old written Lives
+   IDEA: a medieval vita (the Lives of Cyril and Methodius): vellum leaf, rubricated initials, gilt rules, an illuminated versal
+   PICTURE: the article itself, set like a manuscript leaf, filling in live as you type; on home, the featured life
+   COLOUR and TYPE: vellum, iron-gall ink, rubric red, gold leaf, lapis blue; Cinzel inscriptional capitals, EB Garamond text
+   LAYOUT: top bar under a double gilt rule; home = intro + featured leaf, then the index; write = form column beside the live leaf */
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e5,#16120e);--ink:light-dark(#2b2118,#ece2cc);--mut:light-dark(#6b5d4d,#b3a48c);--link:light-dark(#27427e,#a3b8ec);--rule:light-dark(#cbbd9f,#4a3f30);--soft:light-dark(#e6d9bf,#2a231b);--box:light-dark(#f1e7d3,#1f1a14);--field:light-dark(#fffcf5,#1b1611);--btn:light-dark(#27427e,#3b5aa3);--warn:light-dark(#f4e6c8,#2a2217);--warnb:light-dark(#b0862f,#8a6a2c);--red:light-dark(#a3301f,#e0715c);--rub:light-dark(#a3301f,#e0715c);--gold:light-dark(#b0862f,#c9a24f);--goldtxt:#ecd08a;--lapis:light-dark(#27427e,#223a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+h1,h2,.serif{font-family:Cinzel,Georgia,serif;font-weight:400}
+.mut{color:var(--mut)}
+header.top{border-bottom:1px solid var(--rule);background:var(--bg);position:sticky;top:0;z-index:5}
+.topin{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);font:700 22px/1.1 Cinzel,Georgia,serif}
+.logo:hover{text-decoration:none}
+.logo small{display:block;font:400 13px/1.2 "EB Garamond",Georgia,serif;color:var(--mut)}
+nav.main{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav.main a,nav.main button{padding:0 12px;min-height:44px;display:inline-flex;align-items:center;background:none;border:0;color:var(--link);font:16px "EB Garamond",Georgia,serif;cursor:pointer;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--btn);color:#fff;font:600 16px "EB Garamond",Georgia,serif;border:1px solid var(--btn);cursor:pointer;white-space:nowrap}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--link);border-color:var(--rule)}
+.btn.danger{background:transparent;color:var(--red);border-color:currentColor}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+nav.main .btn{color:#fff;background:var(--btn);margin-left:6px;padding:0 16px}
+.note{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.note:not(:empty){padding-block:10px;font-size:15px;color:var(--mut)}
+/* home */
+.hero{border-bottom:1px solid var(--soft)}
+.hgrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;text-wrap:balance}
+.hero p{font-size:17px;max-width:32em;color:var(--mut);margin:0 0 24px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.feat{border:1px solid var(--rule);background:var(--box);padding:clamp(16px,2.5vw,26px);border-radius:3px;display:flow-root}
+.feat .lab{font-weight:700;font-size:15px;color:var(--mut);border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px}
+.feat h2{font-size:clamp(26px,3vw,32px);margin:0;line-height:1.15}
+.feat .sd{color:var(--mut);font-size:15px;margin-bottom:12px}
+.feat .mono{float:right;width:clamp(96px,22%,150px);margin:0 0 10px 18px;font-size:44px}
+.feat p{margin:0 0 12px}
+.index{max-width:1240px;margin:0 auto}
+.index h2{font-size:30px;margin:0 0 14px}
+.ihead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+input,select,textarea{font:16px/1.5 "EB Garamond",Georgia,serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:9px 12px;width:100%}
+input,select{min-height:44px}textarea{resize:vertical}
+#q{flex:1 1 260px;width:auto}#sort{width:auto;flex:0 0 auto}
+.count{font-size:14px;color:var(--mut);margin:8px 0 6px}
+.idx{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 32px}
+.idx li{border-top:1px solid var(--soft)}
+.idx a{display:block;padding:12px 0;color:var(--ink)}
+.idx a:hover{text-decoration:none}.idx a:hover b{text-decoration:underline}
+.idx b{color:var(--link);font:400 20px/1.25 Cinzel,Georgia,serif;display:block}
+.idx span{display:block;font-size:15px}
+.idx small{color:var(--mut);font-size:13px}
+.empty{border:1px dashed var(--rule);border-radius:6px;padding:24px;text-align:center;color:var(--mut)}
+/* article */
+.art{max-width:1000px;margin:0 auto;display:flow-root;container-type:inline-size}
+.art h1{font-size:clamp(32px,4.4vw,44px);line-height:1.1;margin:0;border-bottom:1px solid var(--rule);padding-bottom:6px;text-wrap:balance}
+.from{font-size:13px;color:var(--mut);margin:6px 0 18px}
+.ibox{float:right;width:300px;margin:0 0 16px 24px;border:1px solid var(--rule);background:var(--box);padding:8px;font-size:14px;line-height:1.45}
+.ibt{font:700 18px/1.25 Cinzel,Georgia,serif;text-align:center;padding:6px 4px 2px}
+.mono{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(160deg,light-dark(#e3e9f6,#27324a),light-dark(#c5d2ee,#1a2337));color:light-dark(#2a4b8d,#bcd0ff);font:400 64px/1 Cinzel,Georgia,serif;margin:6px 0;border-radius:2px}
+.ibc{text-align:center;font-size:13px;color:var(--mut);padding:0 4px 8px}
+.ibox table{width:100%;border-collapse:collapse}
+.ibox th{text-align:left;vertical-align:top;padding:5px 8px 5px 4px;width:38%;font-weight:700}
+.ibox td{padding:5px 4px;vertical-align:top;overflow-wrap:anywhere}
+.ibox tr+tr>*{border-top:1px solid var(--soft)}
+.art p{margin:0 0 14px;max-width:72ch}
+.art h2{font-size:27px;line-height:1.2;margin:28px 0 10px;border-bottom:1px solid var(--rule);padding-bottom:3px}
+.art ul{padding-left:22px;margin:0 0 14px}.art li{margin-bottom:4px}
+.toc{display:inline-block;border:1px solid var(--rule);background:var(--box);padding:10px 20px 10px 14px;margin:4px 0 8px;font-size:15px}
+.toct{font-weight:700;text-align:center;margin-bottom:2px}
+.toc ol{margin:0;padding-left:22px}
+.toc button{background:none;border:0;color:var(--link);font:inherit;padding:4px 0;cursor:pointer;text-align:left;min-height:34px}
+.foot{clear:both;margin-top:36px;padding-top:12px;border-top:1px solid var(--soft);font-size:13px;color:var(--mut)}
+.tools{max-width:1000px;margin:0 auto 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools .sp{flex:1}
+@container (max-width:640px){.ibox{float:none;width:100%;margin:0 0 18px}.ibox .mono{aspect-ratio:auto;height:110px;font-size:48px}}
+/* write */
+.wgrid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:clamp(24px,3vw,44px);align-items:start}
+.wtitle{font-size:clamp(30px,4vw,40px);line-height:1.1;margin:0 0 6px}
+.form fieldset{border:0;padding:0;margin:0 0 28px}
+.form legend{font:400 24px/1.2 Cinzel,Georgia,serif;padding:0;margin-bottom:2px}
+.lh{font-size:15px;color:var(--mut);margin:0 0 12px}
+.f{margin-bottom:14px}.f label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}.help{font-size:13px;color:var(--mut);margin-top:3px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.sec{border:1px solid var(--soft);border-radius:6px;padding:10px;margin-bottom:12px;background:var(--box)}
+.secrow{display:flex;gap:8px;margin-bottom:8px}
+.sh{font:400 19px Cinzel,Georgia,serif}
+.x{background:none;border:1px solid var(--rule);color:var(--mut);border-radius:4px;padding:0 12px;min-height:44px;cursor:pointer;flex:none;font:15px "EB Garamond",Georgia,serif}
+.prev{position:sticky;top:78px;border:1px solid var(--rule);border-radius:6px;padding:clamp(16px,3vw,32px);max-height:calc(100vh - 100px);overflow:auto}
+.prevlab{font-size:13px;color:var(--mut);margin:0 0 14px}
+.actions{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--rule);padding:12px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:3}
+.msg{font-size:15px;flex-basis:100%}.msg:empty{display:none}
+.status{background:var(--warn);border:1px solid var(--warnb);padding:10px 14px;border-radius:6px;font-size:15px;margin:12px 0 22px}
+.status.ok{background:var(--box);border-color:var(--rule)}
+.tabs{display:none}
+.status .f{margin-bottom:10px}.status input{background:var(--bg)}.status .cta{margin-top:4px}
+.prevwrap{align-self:stretch}
+.empty a{display:inline;color:var(--link);padding:0}
+.tabs button{flex:1;min-height:44px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 16px "EB Garamond",Georgia,serif;cursor:pointer}
+.tabs button:first-child{border-radius:6px 0 0 6px}.tabs button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.tabs button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+@media(max-width:1000px){.wgrid{grid-template-columns:minmax(0,1fr)}.tabs{display:flex;margin-bottom:18px}.prev{position:static;max-height:none}.wgrid[data-tab=write] .prevwrap,.wgrid[data-tab=preview] .form{display:none}}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}.logo small{display:none}nav.main a:not(.btn){padding:0 8px}}
+
+/* manuscript finish */
+body{font-size:18px;line-height:1.6}
+input,select,textarea{font-size:17px;background:var(--field);border-color:var(--rule);border-radius:2px}
+header.top{border-bottom:3px double var(--gold)}
+.logo{font-weight:600;letter-spacing:.03em}.logo small{font-style:italic;font-size:14px;letter-spacing:0}
+.btn{border-radius:2px;font-weight:500;font-size:17px;letter-spacing:.01em}
+.hero{border-bottom:3px double var(--gold)}
+.hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.12;font-weight:600;letter-spacing:.01em}
+.hero p{font-size:19px}
+.feat{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;border-radius:0;margin:5px}
+.feat .lab{font:italic 400 17px "EB Garamond",Georgia,serif;color:var(--rub);border-bottom:1px solid var(--gold)}
+.feat h2{font-weight:600;font-size:clamp(22px,2.6vw,28px)}
+.feat .sd{font-style:italic}
+.index h2{font-weight:600;font-size:26px}
+.idx li{border-top:1px solid var(--soft)}
+.idx b{font:500 21px/1.25 "EB Garamond",Georgia,serif}
+.idx span{font-style:italic;font-size:16px}.idx small{font-size:14px}
+.empty{border-color:var(--gold);border-radius:0}
+.art h1{text-align:center;border:0;font-weight:600;padding:0;letter-spacing:.02em}
+.kicker{text-align:center;color:var(--rub);font:italic 400 20px "EB Garamond",Georgia,serif;margin:0 0 2px!important;max-width:none!important}
+.orn{display:block;margin:12px auto 6px;width:200px;height:14px;color:var(--gold)}
+.from{text-align:center;font-style:italic;font-size:15px;margin:0 0 28px}
+.art h2{text-align:center;border:0;font-size:21px;font-weight:600;letter-spacing:.05em;margin:40px 0 16px;display:flex;align-items:center;gap:16px}
+.art h2::before,.art h2::after{content:"";flex:1;height:0;border-top:1px solid var(--gold)}
+.art p{max-width:none}
+.lead>p:first-child::first-letter,.art h2+p::first-letter{float:left;font:700 3.5em/.8 Cinzel,Georgia,serif;color:var(--rub);margin:.08em .12em 0 0;padding:.04em .08em 0 0}
+.art h2+p::first-letter{font-size:2.9em}
+.ibox{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:3px;margin:4px 4px 18px 28px;font-size:15px}
+.ibt{font-weight:600;font-size:17px;letter-spacing:.02em}
+.ibc{font-style:italic;font-size:14px}
+.mono{background:repeating-linear-gradient(45deg,rgb(176 134 47/.16) 0 1px,transparent 1px 10px),radial-gradient(circle at 50% 45%,light-dark(#33539a,#2c4785),var(--lapis));color:var(--goldtxt);border:2px solid var(--gold);box-shadow:inset 0 0 0 4px var(--lapis),inset 0 0 0 5px rgb(236 208 138/.6);font-weight:700;border-radius:0}
+.ibox th{font-variant:small-caps;font-weight:600;color:var(--rub);letter-spacing:.03em}
+.ibox tr+tr>*{border-top:1px solid var(--soft)}
+.toc{border:1px solid var(--gold);border-radius:0}.toc li{margin:0}.toc button{min-height:30px;padding:2px 0}.toct{font:600 15px Cinzel,Georgia,serif;letter-spacing:.06em}
+.foot{border-top:3px double var(--gold);text-align:center;font-style:italic}
+.form legend{font-weight:600;font-size:21px;letter-spacing:.02em}
+.sec{border-color:var(--rule);border-radius:2px}
+.sh{font:600 17px Cinzel,Georgia,serif}
+.prev{border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:3px;border-radius:0;margin:4px}
+.prevlab{font-style:italic;text-align:center}
+.actions{border-top:3px double var(--gold)}
+.status{border-radius:2px}
+.tabs button{font:500 17px "EB Garamond",Georgia,serif}
+@container (max-width:640px){.ibox{margin:4px 4px 22px}}
+@media(prefers-reduced-motion:no-preference){.flash{animation:fl .9s ease-out}@keyframes fl{from{background:light-dark(#eaf3ff,#1d2a44)}}}
+</style></head><body>
+<header class="top"><div class="topin">
+  <a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" fill="var(--lapis)" stroke="var(--gold)" stroke-width="2"/><rect x="4" y="4" width="28" height="28" fill="none" stroke="var(--gold)" stroke-width=".6" opacity=".7"/><path d="M9 9h6l3 12 3-12h6l-7 19h-4z" fill="var(--goldtxt)"/></svg><span>Vitapedia<small>An encyclopedia of everyone's life</small></span></a>
+  <nav class="main"><a href="#">Browse</a><button type="button" id="rand">Random article</button><button type="button" id="signout" hidden>Sign out</button><a class="btn" href="#write" id="navwrite">Write yours</a></nav>
+</div></header>
+<div class="note" id="note" role="status"></div>
+<main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={sb:null,uid:null,email:'',owner:false,authKnown:false,editingMine:false,loaded:false,entries:[],view:'',q:'',sort:'new',pending:'',feat:Math.random()};
+const PR={she:['She','is','lives'],he:['He','is','lives'],they:['They','are','live']};
+const KEYS=['name','short','pron','born','birthplace','residence','nat','occ','edu','years','known','partner','kids','site','lead','awards'];
+const LIM={edu:1500,lead:4000,awards:3000};
+const blank=()=>({name:'',short:'',pron:'they',born:'',birthplace:'',residence:'',nat:'',occ:'',edu:'',years:'',known:'',partner:'',kids:'',site:'',lead:'',awards:'',sections:['Early life','Education','Career','Personal life'].map(h=>({h,t:''}))});
+const SAMPLE={name:'Lena Marisol Varga',short:'American pediatric nurse and amateur astronomer',pron:'she',born:'1991-06-14',birthplace:'Toledo, Ohio, U.S.',residence:'Asheville, North Carolina',nat:'American',occ:'pediatric nurse',edu:'Maple Grove High School\nBowling Green State University (BSN, 2013)',years:'2013–present',known:'founding the Blue Ridge Night Sky Club',partner:'Samuel Varga (m. 2018)',kids:'1',site:'',lead:'',awards:'Hospital Nurse of the Year (2019)\nFinished the Asheville Marathon (2022)\nPhotographed a comet from the Blue Ridge Parkway (2024)',
+ sections:[{h:'Early life',t:"Varga was born in Toledo, Ohio, the youngest of three children of a high-school chemistry teacher and a postal carrier. She spent most childhood summers on her grandparents' farm outside Findlay, where a borrowed pair of binoculars started a lifelong interest in the night sky.\n\nAs a teenager she worked weekends at a local bakery and volunteered at a children's hospital, an experience she later credited with steering her toward nursing."},{h:'Education',t:'She attended Maple Grove High School, where she ran cross-country and was president of the science club. She went on to study nursing at Bowling Green State University, graduating with a Bachelor of Science in Nursing in 2013.'},{h:'Career',t:"After graduating, Varga joined the pediatric unit of a regional hospital in Columbus, Ohio. In 2017 she moved to Asheville, North Carolina, where she works as a charge nurse in a children's emergency department.\n\nIn 2020 she founded the Blue Ridge Night Sky Club, a volunteer group that hosts free stargazing evenings for families. The club has since grown to more than 300 members."},{h:'Personal life',t:'Varga married Samuel Varga, a carpenter, in 2018; they have one daughter. She is a keen trail runner and keeps a backyard telescope she built from a kit.'}]};
+const norm=r=>{const x=(r.data&&typeof r.data==='object')?r.data:{},e={id:r.user_id};for(const k of KEYS)e[k]=String(x[k]??'').slice(0,LIM[k]||300);
+ e.sections=(Array.isArray(x.sections)?x.sections:[]).slice(0,20).map(s=>({h:String(s?.h??'').slice(0,80),t:String(s?.t??'').slice(0,10000)}));
+ e.name=String(r.name??e.name).slice(0,120);e.slug=String(r.slug??'').replace(/[^a-z0-9-]/g,'').slice(0,80);e.updated=Date.parse(r.updated_at)||0;e.created=Date.parse(r.created_at)||0;return e};
+const fmtDate=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return '';const x=new Date(d+'T00:00:00Z');return isNaN(x)?'':x.toLocaleDateString('en-US',{timeZone:'UTC',month:'long',day:'numeric',year:'numeric'})};
+const age=d=>{const b=new Date(d+'T00:00:00Z'),n=new Date();let a=n.getFullYear()-b.getUTCFullYear();if(n.getMonth()<b.getUTCMonth()||(n.getMonth()==b.getUTCMonth()&&n.getDate()<b.getUTCDate()))a--;return a};
+const an=w=>/^[aeiou]/i.test(w)?'an':'a';
+const lines=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean);
+const paras=t=>String(t||'').trim().split(/\n\s*\n/).filter(s=>s.trim()).map(p=>`<p>${esc(p.trim()).replace(/\n/g,'<br>')}</p>`).join('');
+const nameOf=e=>e.name.trim()||'Your Name';
+const lastOf=e=>(e.name.trim().split(/\s+/).pop())||'Doe';
+const initials=e=>nameOf(e).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+
+function leadHTML(e){
+ if(e.lead.trim()){const n=esc(e.name.trim());let h=paras(e.lead);if(n)h=h.replace(n,`<b>${n}</b>`);return h}
+ const p=PR[e.pron]||PR.they,bd=fmtDate(e.born),what=[e.nat,e.occ].map(s=>s.trim()).filter(Boolean).join(' ');
+ let s=`<b>${esc(nameOf(e))}</b>`+(bd?` (born ${esc(bd)})`:'');
+ const desc=what?`${an(what)} ${what}`:e.short.trim()?`${an(e.short)} ${e.short.trim()}`:'a person';
+ s+=` is ${esc(desc)}`+(e.birthplace.trim()?` from ${esc(e.birthplace.trim().replace(/\.$/,''))}`:'')+'.';
+ if(e.known.trim())s+=` ${p[0]} ${p[1]} known for ${esc(e.known.trim().replace(/\.$/,''))}.`;
+ if(e.residence.trim())s+=` ${p[0]} currently ${p[2]} in ${esc(e.residence.trim())}.`;
+ return `<p>${s}</p>`;
+}
+function infobox(e){
+ const rows=[],r=(k,v)=>{if(v)rows.push(`<tr><th>${k}</th><td>${v}</td></tr>`)},bd=fmtDate(e.born);
+ r('Born',[bd&&`${esc(bd)} <span class=mut>(age&nbsp;${age(e.born)})</span>`,e.birthplace&&esc(e.birthplace)].filter(Boolean).join('<br>'));
+ r('Residence',esc(e.residence));r('Nationality',esc(e.nat));r('Education',lines(e.edu).map(esc).join('<br>'));
+ r('Occupation',esc(e.occ));r('Years active',esc(e.years));r('Known for',esc(e.known));r('Spouse or partner',esc(e.partner));r('Children',esc(e.kids));
+ if(/^https:\/\/\S+$/.test(e.site))r('Website',`<a href="${esc(e.site)}" target="_blank" rel="noopener">${esc(e.site.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))}</a>`);
+ return `<aside class=ibox><div class=ibt>${esc(nameOf(e))}</div><div class=mono aria-hidden=true>${esc(initials(e))}</div>${e.short?`<div class=ibc>${esc(e.short)}</div>`:''}${rows.length?`<table>${rows.join('')}</table>`:''}</aside>`;
+}
+const ORN=`<svg class=orn viewBox="0 0 220 14" aria-hidden=true><path d="M0 7H90M130 7H220" stroke="currentColor" stroke-width=".8"/><path d="M110 1l6 6-6 6-6-6z" fill="currentColor"/><path d="M110 4.5l2.5 2.5-2.5 2.5-2.5-2.5z" fill="var(--bg)"/><circle cx="97" cy="7" r="1.7" fill="currentColor"/><circle cx="123" cy="7" r="1.7" fill="currentColor"/></svg>`;
+function article(e,o={}){
+ const secs=e.sections.filter(s=>s.t.trim()),aw=lines(e.awards),toc=secs.map(s=>s.h.trim()||'Untitled section');if(aw.length)toc.push('Accomplishments and awards');
+ let h=`<article class=art><p class=kicker>The life of</p><h1>${esc(nameOf(e))}</h1>${ORN}<div class=from>${o.sample?'From Vitapedia · <b>Example article</b>: a made-up person, to show what a page looks like':'From Vitapedia, an encyclopedia of everyone’s life'}</div>${infobox(e)}<div class=lead>${leadHTML(e)}</div>`;
+ if(toc.length>=3)h+=`<nav class=toc aria-label=Contents><div class=toct>Contents</div><ol>${toc.map((t,i)=>`<li><button type=button data-goto="s${i}">${esc(t)}</button></li>`).join('')}</ol></nav>`;
+ secs.forEach((s,i)=>h+=`<h2 id=s${i}>${esc(toc[i])}</h2>${paras(s.t)}`);
+ if(aw.length)h+=`<h2 id=s${secs.length}>Accomplishments and awards</h2><ul>${aw.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`;
+ if(o.preview&&!toc.length)h+=`<p class=mut>Your sections appear here as you write them.</p>`;
+ if(o.updated)h+=`<footer class=foot>This page was last edited on ${esc(new Date(o.updated).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}))}.</footer>`;
+ return h+'</article>';
+}
+const plain=e=>{const d=document.createElement('div');d.innerHTML=leadHTML(e);let t=`${nameOf(e)}\n${e.short}\n\n${d.textContent}\n`;
+ e.sections.filter(s=>s.t.trim()).forEach(s=>t+=`\n${s.h}\n${s.t.trim()}\n`);const aw=lines(e.awards);if(aw.length)t+=`\nAccomplishments and awards\n${aw.map(a=>'• '+a).join('\n')}\n`;return t};
+const mine=()=>S.uid?S.entries.find(x=>x.id===S.uid):null;
+
+/* ---------- routing ---------- */
+function route(){
+ const h=/[=&]/.test(location.hash)?'':location.hash.slice(1);
+ if(h==='write')return viewWrite();
+ if(h==='example')return viewArticle(SAMPLE,{sample:true});
+ if(h){const e=S.entries.find(x=>x.slug===h);if(e)return viewArticle(e,{updated:e.updated,e});
+  S.view='wait';if(!S.loaded||h===S.pending){app.innerHTML=`<div class=band><p class=mut>Loading article…</p></div>`;return}
+  S.view='missing';app.innerHTML=`<div class=band><div class=art><h1>No article here yet</h1><p style="margin-top:16px">There's no article at this address. It may have been removed. <a href="#">Browse all articles</a> or <a href="#write">write yours</a>.</p></div></div>`;return}
+ viewHome();
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+$('#rand').onclick=()=>{const l=S.entries.filter(e=>e.slug!==location.hash.slice(1));location.hash=l.length?l[Math.floor(Math.random()*l.length)].slug:(S.entries[0]?.slug||'example')};
+document.addEventListener('click',ev=>{const g=ev.target.closest('[data-goto]');if(g){const t=document.getElementById(g.dataset.goto);t&&t.scrollIntoView({behavior:'smooth',block:'start'})}});
+
+/* ---------- home ---------- */
+function viewHome(){
+ S.view='home';
+ app.innerHTML=`<section class="band hero"><div class=hgrid><div><h1>Your life, written as a vita</h1><p>In the Middle Ages a <i>vita</i> was the written Life of a remarkable person: where they came from, how they were taught, what they did. Here everyone gets one. Fill in plain boxes and Vitapedia sets your life down as a proper article, for anyone to read.</p><div class=cta><a class=btn href="#write">Write your article</a><a class="btn ghost" href="#example">See an example</a></div></div><div class=feat id=feat></div></div></section>
+ <section class=band><div class=index><h2>All articles</h2><div class=ihead><input id=q type=search placeholder="Search names, schools, hometowns, jobs…" aria-label="Search articles" value="${esc(S.q)}"><select id=sort aria-label="Sort"><option value=new>Recently edited</option><option value=az>A to Z</option></select></div><div class=count id=count></div><ul class=idx id=list></ul></div></section>`;
+ $('#sort').value=S.sort;$('#q').oninput=e=>{S.q=e.target.value;renderList()};$('#sort').onchange=e=>{S.sort=e.target.value;renderList()};
+ renderFeat();renderList();
+}
+function renderFeat(){
+ const f=$('#feat');if(!f)return;const l=S.entries,e=l.length?l[Math.floor(S.feat*l.length)]:SAMPLE,smp=!l.length;
+ const secs=e.sections.filter(s=>s.t.trim()),first=secs[0]?paras(secs[0].t.split(/\n\s*\n/)[0]):'';
+ f.innerHTML=`<div class=lab><span>${smp?'An example life':'A featured life'}</span>${smp?'<span>a made-up person</span>':''}</div><div class=mono aria-hidden=true>${esc(initials(e))}</div><h2>${esc(nameOf(e))}</h2><div class=sd>${esc(e.short)}</div><div class=lead>${leadHTML(e)}</div>${first}<a href="#${smp?'example':esc(e.slug)}">Read the full article</a>`;
+}
+function renderList(){
+ const L=$('#list');if(!L)return;const q=S.q.toLowerCase().trim();
+ let l=S.entries.filter(e=>!q||[e.name,e.short,e.birthplace,e.residence,e.edu,e.occ,e.known,e.nat].join(' ').toLowerCase().includes(q));
+ l.sort(S.sort==='az'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>b.updated-a.updated);
+ const n=S.entries.length;
+ $('#count').textContent=!S.sb?'':q?`${l.length} of ${n} article${n==1?'':'s'} match`:`${n} article${n==1?'':'s'}`;
+ if(!S.sb){L.innerHTML=`<li class=empty style="grid-column:1/-1">This site isn't connected to its database yet, so there are no articles to show.</li>`;return}
+ if(!S.loaded&&!n){L.innerHTML=`<li class=empty style="grid-column:1/-1">Loading articles…</li>`;return}
+ if(!n){L.innerHTML=`<li class=empty style="grid-column:1/-1">No one has written an article yet. <a href="#write">Be the first</a>.</li>`;return}
+ if(!l.length){L.innerHTML=`<li class=empty style="grid-column:1/-1">Nothing matches “${esc(S.q)}”.</li>`;return}
+ L.innerHTML=l.map(e=>`<li><a href="#${esc(e.slug)}"><b>${esc(e.name)}</b>${e.short?`<span>${esc(e.short)}</span>`:''}<small>${esc([e.birthplace&&'From '+e.birthplace,lines(e.edu)[0]].filter(Boolean).join(' · '))}</small></a></li>`).join('');
+}
+
+/* ---------- article ---------- */
+function viewArticle(e,o){
+ S.view='article';const own=o.e&&S.uid&&o.e.id===S.uid,canDel=o.e&&S.uid&&(own||S.owner);
+ app.innerHTML=`<div class=band>${o.sample?`<div class=tools><span class="mut" style="font-size:15px">This is how your article could look.</span><span class=sp></span><a class=btn href="#write">Write yours</a></div>`:`<div class=tools><span class=sp></span><button class="btn ghost" id=cl type=button>Copy link</button>${own?'<a class="btn ghost" href="#write">Edit your article</a>':''}${canDel?`<button class="btn danger" id=del type=button>${own?'Delete':'Remove article'}</button>`:''}</div>`}${article(e,o)}</div>`;
+ const c=$('#cl');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);c.textContent='Link copied'}catch(_){c.textContent="Couldn't copy: use the address bar"}};
+ const d=$('#del');if(d){let armed=false;d.onclick=async()=>{if(!armed){armed=true;d.textContent='Click again to delete for good';return}
+  d.disabled=true;const {error}=await S.sb.from('entries').delete().eq('user_id',o.e.id);if(error){d.disabled=false;d.textContent="Couldn't delete. Try again";return}
+  S.entries=S.entries.filter(x=>x.id!==o.e.id);location.hash='';load()}}
+}
+
+/* ---------- write ---------- */
+let E=blank(),pt=0;
+const FIELDS={basics:[['name','Full name','Lena Marisol Varga'],['short','Short description','American nurse and amateur astronomer','Shown under your name, like a subtitle.'],['pron','Write about me as'],['born','Date of birth'],['birthplace','Where you were born','Toledo, Ohio, U.S.'],['residence','Where you live now','Asheville, North Carolina'],['nat','Nationality','American']],
+ glance:[['occ','Occupation','Pediatric nurse'],['edu','Schools','Maple Grove High School\nBowling Green State University (BSN, 2013)','One per line.'],['years','Years active','2013–present'],['known','Known for','founding a stargazing club'],['partner','Spouse or partner','Sam Varga (m. 2018)'],['kids','Children','2'],['site','Website','https://…']]};
+const HINTS={'early life':l=>`${l} grew up in … Write about family, the neighbourhood, and what childhood was like.`,'education':l=>`${l} attended … High School, then studied … at …, graduating in ….`,'career':l=>`After graduating, ${l} worked as … Describe jobs, turning points, and what you do now.`,'personal life':l=>`${l} lives in … with … Mention relationships, children, pets, hobbies: only what you want public.`};
+const hint=h=>(HINTS[h.trim().toLowerCase()]||(l=>`Write about ${l} in the third person.`))(lastOf(E));
+const fld=([k,l,ph,help])=>{const id='f-'+k,v=esc(E[k]);let c;
+ if(k==='pron')c=`<select id=${id}><option value=they>They / them</option><option value=she>She / her</option><option value=he>He / him</option></select>`;
+ else if(k==='born')c=`<input id=${id} type=date value="${v}" max="${new Date().toISOString().slice(0,10)}">`;
+ else if(k==='edu')c=`<textarea id=${id} rows=3 maxlength=1500 placeholder="${esc(ph)}">${v}</textarea>`;
+ else c=`<input id=${id} ${k==='site'?'type=url':'type=text'} maxlength=${k==='name'?120:300} value="${v}" placeholder="${esc(ph||'')}"${k==='name'?' autocomplete=name':''}>`;
+ return `<div class=f><label for=${id}>${l}</label>${c}${help?`<div class=help>${help}</div>`:''}</div>`};
+const secHTML=(s,i)=>`<div class=sec><div class=secrow><input class=sh aria-label="Section heading" maxlength=80 value="${esc(s.h)}"><button type=button class=x data-rm=${i}>Remove</button></div><textarea class=st rows=6 maxlength=10000 aria-label="${esc(s.h||'Section')} text" placeholder="${esc(hint(s.h))}">${esc(s.t)}</textarea></div>`;
+const loadDraft=()=>{try{const d=JSON.parse(localStorage.getItem('vitapedia-draft')||'null');if(d&&typeof d==='object'){const b=blank();for(const k of KEYS)b[k]=String(d[k]??'');if(Array.isArray(d.sections))b.sections=d.sections.map(s=>({h:String(s.h??''),t:String(s.t??'')}));return b}}catch(_){}return null};
+const saveDraft=()=>{try{localStorage.setItem('vitapedia-draft',JSON.stringify(E))}catch(_){}};
+
+function viewWrite(){
+ if(S.sb&&!S.loaded){S.view='wait';app.innerHTML=`<div class=band><p class=mut>Loading…</p></div>`;return}
+ S.view='write';const m=mine();S.editingMine=!!m;
+ E=m?JSON.parse(JSON.stringify(m)):(loadDraft()||blank());
+ app.innerHTML=`<div class=band><div class=wgrid data-tab=write>
+ <div class=form><h1 class=wtitle>${m?'Edit your article':'Write your article'}</h1><div id=wstatus></div>
+  <div class=tabs role=group aria-label=View><button type=button data-tab=write aria-pressed=true>Write</button><button type=button data-tab=preview aria-pressed=false>Preview</button></div>
+  <fieldset><legend>The basics</legend><p class=lh>Only your name is required. Anything you leave blank simply doesn't appear.</p>${FIELDS.basics.slice(0,3).map(fld).join('')}<div class=two>${FIELDS.basics.slice(3,5).map(fld).join('')}</div><div class=two>${FIELDS.basics.slice(5).map(fld).join('')}</div></fieldset>
+  <fieldset><legend>At a glance</legend><p class=lh>These fill the box at the side of your article.</p>${fld(FIELDS.glance[0])}${fld(FIELDS.glance[1])}<div class=two>${FIELDS.glance.slice(2,4).map(fld).join('')}</div><div class=two>${FIELDS.glance.slice(4,6).map(fld).join('')}</div>${fld(FIELDS.glance[6])}</fieldset>
+  <fieldset><legend>Opening paragraph</legend><p class=lh>Leave this blank and Vitapedia writes one from your details, like the preview shows.</p><div class=f><textarea id=f-lead rows=4 maxlength=4000 aria-label="Opening paragraph" placeholder="Optional">${esc(E.lead)}</textarea></div></fieldset>
+  <fieldset><legend>Your story</legend><p class=lh>Write in the third person, the way an encyclopedia would. Tip: after the first mention, use your last name (“Varga moved to…”). Leave a blank line between paragraphs.</p><div id=secs></div><button type=button class="btn ghost" id=addsec>Add a section</button></fieldset>
+  <fieldset><legend>Accomplishments and awards</legend><p class=lh>One per line. They appear as a list at the end.</p><div class=f><textarea id=f-awards rows=4 maxlength=3000 aria-label="Accomplishments and awards" placeholder="Employee of the Year, Riverside Clinic (2021)&#10;Finished my first marathon (2023)">${esc(E.awards)}</textarea></div></fieldset>
+  <div class=actions><button type=button class=btn id=pub>${m?'Save changes':'Publish article'}</button><button type=button class="btn ghost" id=copy>Copy as text</button>${m?`<a class="btn ghost" href="#${esc(m.slug)}">View article</a>`:''}<div class=msg id=msg role=status></div></div>
+ </div>
+ <div class=prevwrap><div class=prev><div class=prevlab>Live preview</div><div id=pv></div></div></div></div></div>`;
+ $('#f-pron').value=PR[E.pron]?E.pron:'they';
+ renderSecs();wStatus();preview();
+ const form=$('.form');
+ form.addEventListener('input',ev=>{readForm();saveDraft();if(ev.target.id==='f-name')document.querySelectorAll('.sec').forEach((el,i)=>el.querySelector('.st').placeholder=hint(E.sections[i].h));if(ev.target.classList.contains('sh'))ev.target.closest('.sec').querySelector('.st').placeholder=hint(ev.target.value);clearTimeout(pt);pt=setTimeout(preview,150)});
+ form.addEventListener('change',()=>{readForm();saveDraft();preview()});
+ $('#secs').addEventListener('click',ev=>{const b=ev.target.closest('[data-rm]');if(!b)return;readForm();E.sections.splice(+b.dataset.rm,1);renderSecs();saveDraft();preview()});
+ $('#addsec').onclick=()=>{readForm();if(E.sections.length>=20)return msg('That’s the most sections an article can have.');E.sections.push({h:'New section',t:''});renderSecs();const s=document.querySelectorAll('.sh');const last=s[s.length-1];last.focus();last.select()};
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{$('.wgrid').dataset.tab=b.dataset.tab;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset.tab==='preview')preview()});
+ $('#pub').onclick=publish;
+ $('#copy').onclick=async()=>{readForm();try{await navigator.clipboard.writeText(plain(E));msg('Copied. Paste it anywhere.')}catch(_){msg("Couldn't copy here. Select the text in the preview instead.")}};
+}
+function renderSecs(){$('#secs').innerHTML=E.sections.map(secHTML).join('')}
+function readForm(){for(const k of KEYS){const el=$('#f-'+k);if(el)E[k]=el.value}E.sections=[...document.querySelectorAll('.sec')].map(el=>({h:el.querySelector('.sh').value,t:el.querySelector('.st').value}))}
+function preview(){const p=$('#pv');if(p)p.innerHTML=article(E,{preview:true})}
+const msg=t=>{const m=$('#msg');if(m)m.textContent=t};
+function wStatus(){
+ const w=$('#wstatus'),p=$('#pub');if(!w)return;const m=mine();
+ if(!S.sb){w.innerHTML=`<div class=status>This site isn't connected to its database yet, so publishing is off. You can still write, preview and copy your article; your draft is kept in this browser.</div>`;if(p)p.disabled=true;return}
+ if(!S.uid){if($('#auth'))return;w.innerHTML=`<div class=status><p style="margin:0 0 10px"><b>Sign in to publish.</b> You can start writing now; your draft is kept in this browser. An account lets you come back and edit your article from any device.</p><form id=auth><div class=two><div class=f><label for=a-email>Email</label><input id=a-email type=email autocomplete=email required></div><div class=f><label for=a-pass>Password</label><input id=a-pass type=password minlength=6 autocomplete=current-password required></div></div><div class=cta><button class=btn type=submit data-mode=in>Sign in</button><button class="btn ghost" type=submit data-mode=up>Create account</button></div><div class=msg id=amsg role=status style="margin-top:8px"></div></form></div>`;bindAuth();if(p)p.disabled=true;return}
+ w.innerHTML=`<div class="status ok">${m?'This is your published article. Changes go live when you save.':`Signed in as ${esc(S.email)}. Your draft is kept in this browser until you publish. You get one article, and only you can change it.`}</div>`;if(p)p.disabled=false;
+}
+function bindAuth(){
+ const f=$('#auth');f.onsubmit=async ev=>{ev.preventDefault();const mode=ev.submitter?.dataset.mode||'in',email=$('#a-email').value.trim(),password=$('#a-pass').value,am=$('#amsg'),bs=[...f.querySelectorAll('button')];
+  if(password.length<6){am.textContent='Passwords need at least 6 characters.';return}
+  am.textContent=mode==='up'?'Creating your account…':'Signing in…';bs.forEach(b=>b.disabled=true);
+  let r;try{r=mode==='up'?await S.sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await S.sb.auth.signInWithPassword({email,password})}catch(e){r={error:{message:"Couldn't reach the server. Try again."}}}
+  bs.forEach(b=>b.disabled=false);
+  if(r.error){am.textContent=/invalid login/i.test(r.error.message)?'That email and password don’t match an account. New here? Choose “Create account”.':r.error.message;return}
+  if(mode==='up'&&!r.data?.session){am.textContent='Almost there: open the confirmation link we just emailed you, then sign in here.';return}
+  am.textContent=''};
+}
+async function publish(){
+ readForm();if(!E.name.trim()){msg('Add your name first.');$('#f-name').focus();return}
+ const p=$('#pub'),m=mine(),now=Date.now();
+ const slug=m?.slug||(E.name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'article')+'-'+Math.random().toString(36).slice(2,6);
+ const doc={slug,created:m?.created||now,updated:now,sections:E.sections.filter(s=>s.h.trim()||s.t.trim()).map(s=>({h:s.h.trim().slice(0,80),t:s.t.slice(0,10000)}))};
+ for(const k of KEYS)doc[k]=String(E[k]||'').trim().slice(0,LIM[k]||300);
+ p.disabled=true;msg('Publishing…');
+ const row={user_id:S.uid,slug,name:doc.name,data:doc,updated_at:new Date(now).toISOString()};
+ try{let {error}=await S.sb.from('entries').upsert(row);
+  if(error&&error.code==='23505'&&!m){row.slug=doc.slug=slug.replace(/-[a-z0-9]{4}$/,'')+'-'+Math.random().toString(36).slice(2,6);({error}=await S.sb.from('entries').upsert(row))}
+  if(error)throw error;
+  try{localStorage.removeItem('vitapedia-draft')}catch(_){}S.pending=row.slug;await load();location.hash=row.slug}
+ catch(e){p.disabled=false;msg(`Couldn't publish just now (${e?.message||'network error'}). Your draft is still saved.`)}
+}
+
+/* ---------- data ---------- */
+function refresh(){
+ const m=mine();$('#navwrite').textContent=m?'Your article':'Write yours';$('#navwrite').href=m?'#'+m.slug:'#write';$('#signout').hidden=!S.uid;
+ if(S.view==='home'){renderFeat();renderList()}else if(S.view==='write'){if(m&&!S.editingMine)viewWrite();else wStatus()}else route();
+}
+async function load(){
+ const {data,error}=await S.sb.from('entries').select('user_id,slug,name,data,created_at,updated_at').order('updated_at',{ascending:false}).limit(2000);
+ S.loaded=true;
+ if(error){$('#note').textContent="Articles couldn't be loaded right now. Try refreshing in a moment.";refresh();return}
+ S.entries=(data||[]).map(norm).filter(e=>e.name.trim()&&e.slug);$('#note').textContent='';
+ if(S.pending&&S.entries.some(e=>e.slug===S.pending))S.pending='';refresh();
+}
+async function applySession(session){
+ const id=session?.user?.id||null;if(S.authKnown&&id===S.uid)return;
+ S.authKnown=true;S.uid=id;S.email=session?.user?.email||'';S.owner=false;
+ if(id){const {data}=await S.sb.from('admins').select('user_id').eq('user_id',id).maybeSingle();S.owner=!!data}
+ refresh();
+}
+const C=window.VITAPEDIA_CONFIG||{};
+if(window.supabase&&/^https:\/\/\S+$/.test(C.supabaseUrl||'')&&C.supabaseAnonKey&&!/YOUR_/.test(C.supabaseUrl+C.supabaseAnonKey))S.sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey);
+route();
+if(!S.sb){S.loaded=true;refresh()}
+else{
+ const timer=setTimeout(()=>{if(!S.loaded)$('#note').textContent="Articles are taking a while to load…"},8000);
+ S.sb.auth.onAuthStateChange((_e,session)=>setTimeout(()=>applySession(session),0));
+ load().finally(()=>clearTimeout(timer));
+ $('#signout').onclick=()=>S.sb.auth.signOut();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.view!=='write')load()});
+}
+}
+</script>
+</body></html>
